@@ -1,0 +1,50 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This mutation is used to populate the database with seed data and is safe to expose to the public.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      passwordHash: "passwordhash1",
+      createdAt: "2024-04-26T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      passwordHash: "passwordhash2",
+      createdAt: "2024-04-26T00:00:00Z"
+    }
+  ])
+  book_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      title: "Example Book 1",
+      fileUrl: "http://example.com/book1.mp3",
+      uploadDate: "2024-04-26T00:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440003",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      title: "Example Book 2",
+      fileUrl: "http://example.com/book2.mp3",
+      uploadDate: "2024-04-26T00:00:00Z"
+    }
+  ])
+  listeningProgress_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440004",
+      bookId: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      currentPosition: "0:00",
+      lastListenedAt: "2024-04-26T00:00:00Z"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440005",
+      bookId: "750e8400-e29b-41d4-a716-446655440003",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      currentPosition: "0:00",
+      lastListenedAt: "2024-04-26T00:00:00Z"
+    }
+  ])
+}

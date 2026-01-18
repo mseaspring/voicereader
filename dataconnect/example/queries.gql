@@ -1,0 +1,32 @@
+mutation CreateUser @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  user_insert(data: {
+    username: "newuser",
+    email: "newuser@example.com",
+    passwordHash: "hashed_password",
+    createdAt_expr: "request.time"
+  })
+}
+
+query GetBooksByUser($userId: UUID!) @auth(level: USER) {
+  books(where: {userId: {eq: $userId}}) {
+    id
+    title
+    author
+  }
+}
+
+mutation UpdateListeningProgress($id: UUID!, $currentPosition: String!) @auth(level: USER) {
+  listeningProgress_update(
+    key: {id: $id},
+    data: {currentPosition: $currentPosition, lastListenedAt_expr: "request.time"}
+  )
+}
+
+query ListBooks @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  books {
+    id
+    title
+    author
+    coverImageUrl
+  }
+}

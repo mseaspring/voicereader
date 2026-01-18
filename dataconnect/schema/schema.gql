@@ -1,0 +1,26 @@
+type User @table {
+  username: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  email: String
+  displayName: String
+  lastLoginAt: Timestamp
+}
+
+type Book @table {
+  title: String!
+  uploadDate: Timestamp!
+  fileUrl: String!
+  author: String
+  genre: String
+  coverImageUrl: String
+  language: String
+  user: User
+}
+
+type ListeningProgress @table {
+  currentPosition: String!
+  lastListenedAt: Timestamp!
+  user: User
+  book: Book
+}
